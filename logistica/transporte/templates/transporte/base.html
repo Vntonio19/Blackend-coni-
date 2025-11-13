@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Logística Global Ltda.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CDN simple -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="{% static 'transporte/css/styles.css' %}">
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+    <div class="container-fluid">
+      <span class="navbar-brand">
+        Logística Global Ltda.
+      </span>
+    </div>
+  </nav>
+
+  <main class="container mb-5">
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <footer class="bg-dark text-white text-center py-3 mt-auto">
+    <small>
+      Proyecto Backend - Logística Global Ltda. |
+      José Antonio Lefimilla Arellana &amp; Constanza Bravo |
+      Ingeniería en Informática - 2025
+    </small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+    

@@ -1,0 +1,95 @@
+{% extends "transporte/base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Panel de Logística</h1>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">
+        Últimos Despachos
+      </div>
+      <div class="card-body">
+        <table class="table table-sm table-striped">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Fecha</th>
+              <th>Ruta</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for d in despachos %}
+            <tr>
+              <td>{{ d.codigo }}</td>
+              <td>{{ d.fecha }}</td>
+              <td>{{ d.ruta.origen }} → {{ d.ruta.destino }}</td>
+              <td>{{ d.get_estado_display }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="4">No hay despachos registrados.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card shadow-sm mb-3">
+      <div class="card-header bg-secondary text-white">
+        Rutas registradas
+      </div>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+          {% for r in rutas %}
+            <li class="list-group-item">
+              {{ r.origen }} → {{ r.destino }} ({{ r.get_tipo_transporte_display }})
+            </li>
+          {% empty %}
+            <li class="list-group-item">No hay rutas registradas.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-sm-6">
+        <div class="card shadow-sm mb-3">
+          <div class="card-header bg-info text-white">Vehículos</div>
+          <div class="card-body">
+            <ul class="list-group list-group-flush">
+            {% for v in vehiculos %}
+              <li class="list-group-item">
+                {{ v.patente }} - {{ v.get_tipo_display }}
+              </li>
+            {% empty %}
+              <li class="list-group-item">Sin vehículos.</li>
+            {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6">
+        <div class="card shadow-sm mb-3">
+          <div class="card-header bg-warning text-dark">Aeronaves</div>
+          <div class="card-body">
+            <ul class="list-group list-group-flush">
+            {% for a in aeronaves %}
+              <li class="list-group-item">
+                {{ a.matricula }} - {{ a.get_tipo_display }}
+              </li>
+            {% empty %}
+              <li class="list-group-item">Sin aeronaves.</li>
+            {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
